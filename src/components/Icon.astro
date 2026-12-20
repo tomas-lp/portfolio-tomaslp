@@ -1,0 +1,65 @@
+---
+import { icon as faIcon } from '@fortawesome/fontawesome-svg-core';
+import { faFigma, faGithub, faInstagram } from '@fortawesome/free-brands-svg-icons';
+import { Link as lucideLink, Mail as lucideMail } from 'lucide-static';
+
+export type IconName = 'instagram' | 'github' | 'figma' | 'link' | 'mail';
+
+interface Props {
+	name: IconName;
+	size?: number;
+	class?: string;
+}
+
+const { name, size = 32, class: className } = Astro.props;
+
+const faIcons = {
+	instagram: faInstagram,
+	github: faGithub,
+	figma: faFigma,
+} as const;
+
+const lucideIcons = {
+	link: { svg: lucideLink, strokeWidth: '2.25' },
+	mail: { svg: lucideMail, strokeWidth: '2.1' },
+} as const;
+
+let svgMarkup: string;
+
+if (name in lucideIcons) {
+	const lucide = lucideIcons[name as keyof typeof lucideIcons];
+	svgMarkup = lucide.svg
+		.replace(/stroke-width="[^"]*"/, `stroke-width="${lucide.strokeWidth}"`)
+		.replace('<svg', '<svg aria-hidden="true" focusable="false"');
+} else {
+	svgMarkup = faIcon(faIcons[name as keyof typeof faIcons], {
+		attributes: {
+			'aria-hidden': 'true',
+			focusable: 'false',
+		},
+	}).html.join('');
+}
+---
+
+<span
+	class:list={['icon-wrapper', className]}
+	style={`width: ${size}px; height: ${size}px;`}
+	aria-hidden="true"
+	set:html={svgMarkup}
+/>
+
+<style>
+	.icon-wrapper {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		color: currentColor;
+	}
+
+	.icon-wrapper :global(svg) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+</style>

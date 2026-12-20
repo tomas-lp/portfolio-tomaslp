@@ -1,0 +1,175 @@
+:root {
+	/* Colors from Figma */
+	--color-bg: #ffffff;
+	--color-surface: #ffffffcc;
+	--color-border: #f0f0f0;
+	--color-text: #1e1e1e;
+	--color-badge-bg: #1e1e1e;
+	--color-badge-text: #ffffff;
+	--color-avatar-from: #a2f3fd;
+	--color-avatar-to: #bedbff;
+
+	/* Typography */
+	--font-sans: 'Raleway', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	/* Raleway 400 renders visually thin; 500 provides a crisp, readable normal weight */
+	--font-weight-normal: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	/* Spacing & Border Radii (outer = inner + padding, squircle corners) */
+	--radius-base: 2rem;
+	--project-card-padding: 1rem;
+	--radius-project-media: calc(var(--radius-base) - var(--project-card-padding));
+	--radius-pill: 9999px;
+	--corner-shape: squircle;
+
+	/* Fluid Layout */
+	--sidebar-width: clamp(21rem, 24vw, 28.0625rem);
+	--layout-gap: clamp(0.75rem, 1.25vw, 1.5rem);
+	--shadow-media: 0px 2px 4px 0px #0000001a;
+
+	/* Subtle staggered dot pattern */
+	--dot-color: var(--color-border);
+	--dot-radius: 1.5px;
+	--dot-space: 28px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-family: var(--font-sans);
+	font-weight: var(--font-weight-normal);
+	font-variant-numeric: lining-nums proportional-nums;
+	background-color: var(--color-bg);
+	color: var(--color-text);
+	scroll-behavior: smooth;
+	text-rendering: optimizeLegibility;
+}
+
+body {
+	position: relative;
+	margin: 0;
+	min-height: 100vh;
+	background-color: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-sans);
+	font-weight: var(--font-weight-normal);
+	line-height: 1.5;
+	isolation: isolate;
+}
+
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		radial-gradient(
+			circle,
+			var(--dot-color) calc(var(--dot-radius) - 0.25px),
+			transparent calc(var(--dot-radius) + 0.25px)
+		),
+		radial-gradient(
+			circle,
+			var(--dot-color) calc(var(--dot-radius) - 0.25px),
+			transparent calc(var(--dot-radius) + 0.25px)
+		);
+	background-size: var(--dot-space) var(--dot-space);
+	background-position:
+		0 0,
+		calc(var(--dot-space) / 2) calc(var(--dot-space) / 2);
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+}
+
+img {
+	display: block;
+}
+
+.portfolio-layout {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--layout-gap);
+	width: 100%;
+	min-height: 100vh;
+}
+
+.projects-panel {
+	flex: 1 1 0;
+	min-width: 0;
+	border-radius: var(--radius-base);
+	corner-shape: var(--corner-shape);
+	padding: clamp(1.25rem, 2.9vw, 3.5rem);
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1rem, 1.5vw, 1.5rem);
+}
+
+.projects-heading {
+	font-size: clamp(1.5rem, 2vw, 2rem);
+	font-weight: var(--font-weight-bold);
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+	color: var(--color-text);
+	text-wrap: balance;
+}
+
+.projects-list {
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1rem, 1.5vw, 1.5rem);
+	width: 100%;
+}
+
+@media (max-width: 64rem) {
+	.portfolio-layout {
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.projects-panel {
+		width: 100%;
+		padding: clamp(1rem, 3vw, 1.5rem);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.motion-ready [data-animate='sidebar-item'] {
+		opacity: 0;
+		transform: translateY(18px);
+		will-change: opacity, transform;
+	}
+
+	html.motion-ready [data-animate='project-heading'] {
+		opacity: 0;
+		transform: translateY(16px);
+		will-change: opacity, transform;
+	}
+
+	html.motion-ready [data-animate='project-card'] {
+		opacity: 0;
+		transform: translateY(32px) scale(0.985);
+		will-change: opacity, transform;
+	}
+
+	html.motion-ready [data-animate-child] {
+		opacity: 0;
+		transform: translateY(12px);
+		will-change: opacity, transform;
+	}
+}

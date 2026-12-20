@@ -1,16 +1,153 @@
 ---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta
+			name="description"
+			content="Portfolio de Tomás López — Desarrollador full-stack enfocado en front-end y diseño."
+		/>
+		<title>Tomás López — Desarrollador full-stack</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<script is:inline>
+			if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				document.documentElement.classList.add('motion-ready');
+			}
+		</script>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<div class="portfolio-layout">
+			<Sidebar />
+			<main class="projects-panel" aria-labelledby="proyectos-heading">
+				<h2 id="proyectos-heading" class="projects-heading" data-animate="project-heading">
+					Proyectos
+				</h2>
+				<div class="projects-list">
+					{
+						projects.map((project, index) => (
+							<ProjectCard project={project} eager={index < 2} priority={index === 0} />
+						))
+					}
+				</div>
+			</main>
+		</div>
+
+		<script>
+			import { animate, inView, stagger } from 'motion';
+
+			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+			if (!prefersReducedMotion) {
+				const animateChildren = (parent: HTMLElement, startDelay: number, step: number) => {
+					const children = parent.querySelectorAll<HTMLElement>('[data-animate-child]');
+					if (children.length === 0) return;
+					animate(
+						children,
+						{ opacity: [0, 1], y: [12, 0] },
+						{
+							duration: 0.45,
+							delay: stagger(step, { startDelay }),
+							ease: smoothEase,
+						},
+					).then(() => {
+						children.forEach((child) => {
+							child.style.willChange = 'auto';
+						});
+					});
+				};
+
+				const sidebarItems = document.querySelectorAll<HTMLElement>('[data-animate="sidebar-item"]');
+				sidebarItems.forEach((item, index) => {
+					const cardDelay = 0.06 + index * 0.11;
+					animate(
+						item,
+						{ opacity: [0, 1], y: [20, 0] },
+						{
+							duration: 0.55,
+							delay: cardDelay,
+							ease: smoothEase,
+						},
+					).then(() => {
+						item.style.willChange = 'auto';
+					});
+
+					animateChildren(item, cardDelay + 0.08, 0.055);
+				});
+
+				const projectElements = Array.from(
+					document.querySelectorAll<HTMLElement>(
+						'[data-animate="project-heading"], [data-animate="project-card"]',
+					),
+				);
+
+				let pendingBatch: HTMLElement[] = [];
+				let batchScheduled = false;
+				let isInitialBatch = true;
+
+				const flushBatch = () => {
+					const batch = pendingBatch.sort(
+						(a, b) => projectElements.indexOf(a) - projectElements.indexOf(b),
+					);
+					pendingBatch = [];
+					batchScheduled = false;
+
+					const startDelay = isInitialBatch ? 0.12 : 0;
+					isInitialBatch = false;
+
+					batch.forEach((el, idx) => {
+						const isHeading = el.dataset.animate === 'project-heading';
+						const delay = startDelay + idx * 0.12;
+						animate(
+							el,
+							isHeading
+								? { opacity: [0, 1], y: [18, 0] }
+								: { opacity: [0, 1], y: [32, 0], scale: [0.985, 1] },
+							{
+								duration: isHeading ? 0.5 : 0.6,
+								delay,
+								ease: smoothEase,
+							},
+						).then(() => {
+							el.style.willChange = 'auto';
+						});
+
+						if (!isHeading) {
+							animateChildren(el, delay + 0.08, 0.065);
+						}
+					});
+				};
+
+				projectElements.forEach((el) => {
+					const isHeading = el.dataset.animate === 'project-heading';
+					inView(
+						el,
+						() => {
+							pendingBatch.push(el);
+							if (!batchScheduled) {
+								batchScheduled = true;
+								requestAnimationFrame(flushBatch);
+							}
+						},
+						{ amount: isHeading ? 'some' : 0.12 },
+					);
+				});
+			}
+		</script>
 	</body>
 </html>
