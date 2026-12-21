@@ -1,15 +1,11 @@
 import type { ImageMetadata } from 'astro';
+import type { ProjectBackgroundId } from '../components/backgrounds/ProjectBackground.astro';
 
 import capturaHervie from '../assets/captura-hervie.webp';
-import contenedorHervie from '../assets/contenedor-hervie.webp';
 import capturaMateriasUtn from '../assets/captura-materiasutn.webp';
-import contenedorMateriasUtn from '../assets/contenedor-materiasutn.webp';
 import capturaGestionSeguros from '../assets/captura-gestionseguros.webp';
-import contenedorGestionSeguros from '../assets/contenedor-gestionseguros.webp';
 import capturaGisLab from '../assets/captura-gislab.webp';
-import contenedorGisLab from '../assets/contenedor-gislab.webp';
 import capturaLabadmin from '../assets/captura-labadmin.webp';
-import contenedorLabadmin from '../assets/contenedor-labadmin.webp';
 
 export interface ProjectLink {
   type: 'demo' | 'figma' | 'github';
@@ -27,8 +23,7 @@ export interface Project {
   mediaVariant: 'hervie' | 'standard';
   screenshot: ImageMetadata;
   screenshotAlt: string;
-  background: ImageMetadata;
-  fallbackBackground?: string;
+  background: ProjectBackgroundId;
   links: ProjectLink[];
 }
 
@@ -44,7 +39,7 @@ export const projects: Project[] = [
     mediaVariant: 'hervie',
     screenshot: capturaHervie,
     screenshotAlt: 'Captura de pantalla de la aplicación móvil Hervie',
-    background: contenedorHervie,
+    background: 'hervie',
     links: [
       {
         type: 'figma',
@@ -69,7 +64,7 @@ export const projects: Project[] = [
     mediaVariant: 'standard',
     screenshot: capturaMateriasUtn,
     screenshotAlt: 'Captura de pantalla de la aplicación web Materias UTN',
-    background: contenedorMateriasUtn,
+    background: 'materias-utn',
     links: [
       {
         type: 'demo',
@@ -100,7 +95,7 @@ export const projects: Project[] = [
     screenshot: capturaGestionSeguros,
     screenshotAlt:
       'Captura de pantalla de la aplicación de escritorio Gestión de seguros',
-    background: contenedorGestionSeguros,
+    background: 'gestion-seguros',
     links: [
       {
         type: 'figma',
@@ -125,7 +120,7 @@ export const projects: Project[] = [
     mediaVariant: 'standard',
     screenshot: capturaGisLab,
     screenshotAlt: 'Captura de pantalla del visualizador de mapas GIS Lab',
-    background: contenedorGisLab,
+    background: 'gis-lab',
     links: [
       {
         type: 'figma',
@@ -150,9 +145,7 @@ export const projects: Project[] = [
     mediaVariant: 'standard',
     screenshot: capturaLabadmin,
     screenshotAlt: 'Captura de pantalla de la aplicación web Labadmin',
-    background: contenedorLabadmin,
-    fallbackBackground:
-      'linear-gradient(99deg, rgb(162, 243, 253) 0.87%, rgb(190, 219, 255) 73.62%)',
+    background: 'labadmin',
     links: [
       {
         type: 'github',

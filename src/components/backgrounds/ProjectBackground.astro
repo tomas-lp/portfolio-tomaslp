@@ -1,0 +1,26 @@
+---
+import HervieBackground from './HervieBackground.astro';
+import MateriasBackground from './MateriasBackground.astro';
+import SegurosBackground from './SegurosBackground.astro';
+import GisBackground from './GisBackground.astro';
+import LabadminBackground from './LabadminBackground.astro';
+
+export type ProjectBackgroundId =
+	| 'hervie'
+	| 'materias-utn'
+	| 'gestion-seguros'
+	| 'gis-lab'
+	| 'labadmin';
+
+interface Props {
+	id: ProjectBackgroundId;
+}
+
+const { id } = Astro.props;
+---
+
+{id === 'hervie' && <HervieBackground />}
+{id === 'materias-utn' && <MateriasBackground />}
+{id === 'gestion-seguros' && <SegurosBackground />}
+{id === 'gis-lab' && <GisBackground />}
+{id === 'labadmin' && <LabadminBackground />}

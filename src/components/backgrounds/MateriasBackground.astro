@@ -1,0 +1,133 @@
+---
+// Faithful vector recreation of contenedor-materiasutn.webp (1x = 1335x365)
+// Six repeating pastel schedule columns tilted at -31.33deg with seamless infinite glide
+const palette = [
+	'#a6f6e6', // aqua / mint
+	'#f593d8', // pink
+	'#fefd94', // yellow
+	'#94fbb0', // green
+	'#f9cea4', // peach
+	'#b2aefd', // lavender
+];
+
+const RECT_W = 62;
+const RECT_H = 140;
+const RECT_RX = 7;
+const COL_PITCH = 212;
+const COL_STAGGER = 54;
+const ROW_PITCH = 222;
+const BASE_U = 100.7; // column 1 (pink) horizontal origin in rotated frame
+const BASE_V = 231.3; // column 1 (pink) vertical origin in rotated frame
+
+// Extra columns on left & right prevent any edge seam across desktop and mobile aspect ratios
+const columnIndices = [-1, 0, 1, 2, 3, 4, 5, 6, 7];
+const rowIndices = [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6];
+
+const columns = columnIndices.map((colIndex) => {
+	const colorIndex = ((colIndex % palette.length) + palette.length) % palette.length;
+	const u = BASE_U + (colIndex - 1) * COL_PITCH;
+	const baseV = BASE_V + (colIndex - 1) * COL_STAGGER;
+	const direction = colIndex % 2 === 0 ? 1 : -1;
+	const duration = 26 + ((colIndex + 3) % 4) * 3.5;
+
+	return {
+		colIndex,
+		color: palette[colorIndex],
+		u,
+		baseV,
+		direction,
+		duration,
+	};
+});
+---
+
+<div class="materias-bg" data-hover-boost="6" aria-hidden="true">
+	<svg
+		class="materias-svg"
+		viewBox="0 0 1335 365"
+		preserveAspectRatio="xMidYMid slice"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<rect width="1335" height="365" fill="#ffffff" />
+
+		<g transform="rotate(-31.33)">
+			{
+				columns.map((col) => (
+					<g
+						class:list={[
+							'materias-col',
+							col.direction > 0 ? 'materias-col--down' : 'materias-col--up',
+						]}
+						style={`--dur: ${col.duration}s;`}
+					>
+						{rowIndices.map((r) => (
+							<rect
+								x={col.u - RECT_W / 2}
+								y={col.baseV + r * ROW_PITCH - RECT_H / 2}
+								width={RECT_W}
+								height={RECT_H}
+								rx={RECT_RX}
+								fill={col.color}
+							/>
+						))}
+					</g>
+				))
+			}
+		</g>
+	</svg>
+</div>
+
+<style>
+	.materias-bg {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background-color: #ffffff;
+		overflow: hidden;
+	}
+
+	.materias-svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.materias-col {
+		will-change: transform;
+	}
+
+	.materias-col--down {
+		animation: materias-glide-down var(--dur) linear infinite;
+	}
+
+	.materias-col--up {
+		animation: materias-glide-up var(--dur) linear infinite;
+	}
+
+	/* Shift by exactly 1 ROW_PITCH (222 SVG units) for an imperceptible infinite loop */
+	@keyframes materias-glide-down {
+		from {
+			transform: translateY(0px);
+		}
+		to {
+			transform: translateY(222px);
+		}
+	}
+
+	@keyframes materias-glide-up {
+		from {
+			transform: translateY(0px);
+		}
+		to {
+			transform: translateY(-222px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.materias-col {
+			animation: none;
+			will-change: auto;
+		}
+	}
+</style>

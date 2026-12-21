@@ -1,0 +1,80 @@
+---
+import gisPattern from '../../assets/patterns/gis-pattern.svg';
+---
+
+<div class="gis-bg" data-hover-boost="5.2" aria-hidden="true">
+	<div class="gis-map-stage">
+		<img
+			src={gisPattern.src}
+			alt=""
+			width={gisPattern.width}
+			height={gisPattern.height}
+			loading="lazy"
+			decoding="async"
+			class="gis-map-vector"
+		/>
+	</div>
+</div>
+
+<style>
+	.gis-bg {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background-color: #fcd7a2;
+		overflow: hidden;
+	}
+
+	/*
+	 * Aligns gis-pattern.svg (1963x1025) to match contenedor-gislab.webp:
+	 * Shows South America (left), Africa (center), and Australia/Asia (right)
+	 * while keeping ample off-screen map area on all sides for smooth panning.
+	 */
+	.gis-map-stage {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		pointer-events: none;
+	}
+
+	.gis-map-vector {
+		/* Cover-like sizing anchored to reference crop (1540x420 inside 1963x1025) */
+		width: max(130%, 1200px);
+		height: auto;
+		min-height: 218%;
+		max-width: none;
+		object-fit: cover;
+		object-position: 56% 61%;
+		transform-origin: 50% 50%;
+		transform: translate3d(-4%, -10.5%, 0) scale(1.02);
+		animation: gis-map-pan 26s ease-in-out infinite;
+		will-change: transform;
+	}
+
+	@keyframes gis-map-pan {
+		0% {
+			transform: translate3d(-4%, -10.5%, 0) scale(1.02);
+		}
+		25% {
+			transform: translate3d(-1%, -15%, 0) scale(1.07);
+		}
+		50% {
+			transform: translate3d(-6.5%, -12.5%, 0) scale(1.04);
+		}
+		75% {
+			transform: translate3d(-2%, -7.5%, 0) scale(1.08);
+		}
+		100% {
+			transform: translate3d(-4%, -10.5%, 0) scale(1.02);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gis-map-vector {
+			animation: none;
+			will-change: auto;
+		}
+	}
+</style>

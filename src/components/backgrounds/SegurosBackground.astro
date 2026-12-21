@@ -1,0 +1,136 @@
+---
+import bikeSvgRaw from '../../assets/patterns/seguros-pattern-1.svg?raw';
+import houseSvgRaw from '../../assets/patterns/seguros-pattern-2.svg?raw';
+import carSvgRaw from '../../assets/patterns/seguros-pattern-3.svg?raw';
+
+const extractPathD = (svg: string) => svg.match(/\bd="([^"]+)"/)?.[1] ?? '';
+
+const iconPaths = {
+	bike: extractPathD(bikeSvgRaw),
+	house: extractPathD(houseSvgRaw),
+	car: extractPathD(carSvgRaw),
+} as const;
+
+type IconKind = keyof typeof iconPaths;
+
+interface PatternIcon {
+	kind: IconKind;
+	x: number;
+	y: number;
+	scale: number;
+	rotate: number;
+	dx: number;
+	dy: number;
+	drot: number;
+	duration: number;
+	delay: number;
+}
+
+// Tile geometry matched 1:1 to contenedor-gestionseguros.webp (1x = 1335x365, repeat width = 947)
+const TILE_WIDTH = 947;
+const UNIFORM_STROKE = 2.4;
+
+const baseTile: PatternIcon[] = [
+	// Large bicycle (top-left)
+	{ kind: 'bike', x: 78, y: 96, scale: 1.54, rotate: -45, dx: 7, dy: -8, drot: 4, duration: 10.5, delay: -1.4 },
+	// Large car (bottom-left)
+	{ kind: 'car', x: 148, y: 310, scale: 2.2, rotate: -45, dx: -8, dy: 7, drot: -3, duration: 12.2, delay: -4.8 },
+	// Medium car (top-left-mid)
+	{ kind: 'car', x: 266, y: 85, scale: 0.96, rotate: -45, dx: 6, dy: 7, drot: 5, duration: 9.4, delay: -2.9 },
+	// Medium house (bottom-mid-left)
+	{ kind: 'house', x: 370, y: 261, scale: 1.38, rotate: -45, dx: -6, dy: -9, drot: -4, duration: 11.6, delay: -6.2 },
+	// Small bicycle (top-mid)
+	{ kind: 'bike', x: 442, y: 84, scale: 0.72, rotate: -45, dx: 5, dy: -6, drot: 6, duration: 8.8, delay: -0.7 },
+	// Hero huge house (center-right)
+	{ kind: 'house', x: 726, y: 204, scale: 3.45, rotate: -45, dx: -9, dy: 8, drot: -2.5, duration: 14.5, delay: -3.6 },
+];
+
+// Repeat tile horizontally to cover full 1335px width (plus margin for animation & tall viewports)
+const icons: PatternIcon[] = [
+	...baseTile,
+	...baseTile
+		.filter((item) => item.x + TILE_WIDTH < 1520)
+		.map((item, idx) => ({
+			...item,
+			x: item.x + TILE_WIDTH,
+			delay: item.delay - 2.3 - idx * 0.7,
+			duration: item.duration + 0.8,
+		})),
+];
+---
+
+<div class="seguros-bg" data-hover-boost="4.2" aria-hidden="true">
+	<svg
+		class="seguros-svg"
+		viewBox="0 0 1335 365"
+		preserveAspectRatio="xMidYMid slice"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<rect width="1335" height="365" fill="#ffbefb" />
+
+		{
+			icons.map((icon) => (
+				<g transform={`translate(${icon.x} ${icon.y})`}>
+					<g
+						class="seguros-icon-float"
+						style={`--dx: ${icon.dx}px; --dy: ${icon.dy}px; --drot: ${icon.drot}deg; --dur: ${icon.duration}s; --delay: ${icon.delay}s;`}
+					>
+						<g transform={`rotate(${icon.rotate}) scale(${icon.scale}) translate(-60 -60)`}>
+							<path
+								d={iconPaths[icon.kind]}
+								stroke="#ffffff"
+								stroke-width={UNIFORM_STROKE / icon.scale}
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								fill="none"
+							/>
+						</g>
+					</g>
+				</g>
+			))
+		}
+	</svg>
+</div>
+
+<style>
+	.seguros-bg {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		background-color: #ffbefb;
+		overflow: hidden;
+	}
+
+	.seguros-svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.seguros-icon-float {
+		animation: seguros-float var(--dur) ease-in-out var(--delay) infinite alternate;
+		will-change: transform;
+	}
+
+	@keyframes seguros-float {
+		0% {
+			transform: translate3d(calc(var(--dx) * -0.7), calc(var(--dy) * -0.7), 0)
+				rotate(calc(var(--drot) * -0.7));
+		}
+		50% {
+			transform: translate3d(calc(var(--dx) * 0.4), calc(var(--dy) * 0.7), 0)
+				rotate(calc(var(--drot) * 0.4));
+		}
+		100% {
+			transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--drot));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.seguros-icon-float {
+			animation: none;
+			will-change: auto;
+		}
+	}
+</style>

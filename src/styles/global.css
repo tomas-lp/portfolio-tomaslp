@@ -161,13 +161,13 @@ img {
 		will-change: opacity, transform;
 	}
 
-	html.motion-ready [data-animate='project-card'] {
+	html.motion-ready [data-animate='project-card']:not([data-animate-done]) {
 		opacity: 0;
 		transform: translateY(32px) scale(0.985);
 		will-change: opacity, transform;
 	}
 
-	html.motion-ready [data-animate-child] {
+	html.motion-ready [data-animate-child]:not([data-animate-done]) {
 		opacity: 0;
 		transform: translateY(12px);
 		will-change: opacity, transform;

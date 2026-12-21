@@ -67,6 +67,9 @@ import { projects } from '../data/projects';
 						},
 					).then(() => {
 						children.forEach((child) => {
+							child.dataset.animateDone = 'true';
+							child.style.opacity = '';
+							child.style.transform = '';
 							child.style.willChange = 'auto';
 						});
 					});
@@ -124,6 +127,11 @@ import { projects } from '../data/projects';
 								ease: smoothEase,
 							},
 						).then(() => {
+							if (!isHeading) {
+								el.dataset.animateDone = 'true';
+								el.style.opacity = '';
+								el.style.transform = '';
+							}
 							el.style.willChange = 'auto';
 						});
 
