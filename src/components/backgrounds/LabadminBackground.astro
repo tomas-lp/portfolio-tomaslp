@@ -6,7 +6,7 @@
 
 <div class="labadmin-bg" data-hover-boost="4.5" aria-hidden="true">
 	<svg
-		class="labadmin-svg"
+		class="labadmin-svg labadmin-svg--desktop"
 		viewBox="0 0 1335 365"
 		preserveAspectRatio="xMidYMid slice"
 		fill="none"
@@ -19,7 +19,7 @@
 				- [1335..2670]: #bedbff -> #a2f3fd at 74% (smoothly swapped colors)
 			-->
 			<linearGradient
-				id="labadmin-flow-gradient"
+				id="labadmin-flow-gradient-desktop"
 				gradientUnits="userSpaceOnUse"
 				x1="0"
 				y1="0"
@@ -43,7 +43,44 @@
 				y="-350"
 				width="4800"
 				height="1065"
-				fill="url(#labadmin-flow-gradient)"
+				fill="url(#labadmin-flow-gradient-desktop)"
+			/>
+		</g>
+	</svg>
+
+	<svg
+		class="labadmin-svg labadmin-svg--vertical"
+		viewBox="0 0 1335 365"
+		preserveAspectRatio="none"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<defs>
+			<linearGradient
+				id="labadmin-flow-gradient-vertical"
+				gradientUnits="userSpaceOnUse"
+				x1="0"
+				y1="0"
+				x2="2670"
+				y2="0"
+				spreadMethod="repeat"
+			>
+				<stop offset="0%" stop-color="#a2f3fd" />
+				<stop offset="37%" stop-color="#bedbff" />
+				<stop offset="50%" stop-color="#bedbff" />
+				<stop offset="87%" stop-color="#a2f3fd" />
+				<stop offset="100%" stop-color="#a2f3fd" />
+			</linearGradient>
+		</defs>
+
+		<g transform="rotate(9 667.5 182.5)">
+			<rect
+				class="labadmin-gradient-track"
+				x="-300"
+				y="-350"
+				width="4800"
+				height="1065"
+				fill="url(#labadmin-flow-gradient-vertical)"
 			/>
 		</g>
 	</svg>
@@ -62,6 +99,20 @@
 		display: block;
 		width: 100%;
 		height: 100%;
+	}
+
+	.labadmin-svg--vertical {
+		display: none;
+	}
+
+	@container (max-width: 780px) {
+		.labadmin-svg--desktop {
+			display: none;
+		}
+
+		.labadmin-svg--vertical {
+			display: block;
+		}
 	}
 
 	.labadmin-gradient-track {

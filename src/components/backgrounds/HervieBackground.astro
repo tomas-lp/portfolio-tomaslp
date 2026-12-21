@@ -27,18 +27,30 @@ const marks: Mark[] = [
 	{ x: 1222, y: 32, rotate: 91, dx: 6, dy: 8, drot: 5, duration: 11.4, delay: -7.8 },
 	{ x: 1218, y: 304, rotate: 126, dx: -7, dy: -10, drot: -6, duration: 9.2, delay: -0.9 },
 ];
+
+// Portrait composition for vertical cards (viewBox = 480x760)
+const verticalMarks: Mark[] = [
+	{ x: 76, y: 84, rotate: 31.5, scale: 0.64, dx: 5, dy: -7, drot: 5, duration: 9.6, delay: -1.2 },
+	{ x: 388, y: 62, rotate: 108, scale: 0.6, dx: -6, dy: 6, drot: -5, duration: 11.2, delay: -4.1 },
+	{ x: 244, y: 212, rotate: 73, scale: 0.66, dx: -5, dy: 8, drot: -4, duration: 12, delay: -2.7 },
+	{ x: 86, y: 368, rotate: 12, scale: 0.62, dx: 6, dy: -7, drot: 5, duration: 10.4, delay: -6.5 },
+	{ x: 404, y: 342, rotate: 126, scale: 0.64, dx: -6, dy: -8, drot: -5, duration: 9.4, delay: -0.9 },
+	{ x: 238, y: 506, rotate: 31.5, scale: 0.65, dx: 5, dy: -6, drot: 4, duration: 10.8, delay: -3.4 },
+	{ x: 84, y: 658, rotate: 91, scale: 0.62, dx: 6, dy: 7, drot: 5, duration: 11.4, delay: -7.8 },
+	{ x: 392, y: 668, rotate: 18, scale: 0.64, dx: -5, dy: -7, drot: -5, duration: 9.8, delay: -5.3 },
+];
 ---
 
 <div class="hervie-bg" data-hover-boost="4.2" aria-hidden="true">
 	<svg
-		class="hervie-svg"
+		class="hervie-svg hervie-svg--desktop"
 		viewBox="0 0 1335 359"
 		preserveAspectRatio="xMidYMid slice"
 		fill="none"
 		xmlns="http://www.w3.org/2000/svg"
 	>
 		<defs>
-			<path id="hervie-mark-shape" d={pathD} fill="#ffffff" />
+			<path id="hervie-mark-shape-desktop" d={pathD} fill="#ffffff" />
 		</defs>
 
 		<rect width="1335" height="359" fill="#4cf0c8" />
@@ -51,7 +63,36 @@ const marks: Mark[] = [
 						style={`--dx: ${m.dx}px; --dy: ${m.dy}px; --drot: ${m.drot}deg; --dur: ${m.duration}s; --delay: ${m.delay}s;`}
 					>
 						<g transform={`rotate(${m.rotate}) scale(${m.scale ?? 0.96}) translate(-77.5 -65)`}>
-							<use href="#hervie-mark-shape" />
+							<use href="#hervie-mark-shape-desktop" />
+						</g>
+					</g>
+				</g>
+			))
+		}
+	</svg>
+
+	<svg
+		class="hervie-svg hervie-svg--vertical"
+		viewBox="0 0 480 760"
+		preserveAspectRatio="xMidYMid slice"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<defs>
+			<path id="hervie-mark-shape-vertical" d={pathD} fill="#ffffff" />
+		</defs>
+
+		<rect width="480" height="760" fill="#4cf0c8" />
+
+		{
+			verticalMarks.map((m) => (
+				<g transform={`translate(${m.x} ${m.y})`}>
+					<g
+						class="hervie-mark-float"
+						style={`--dx: ${m.dx}px; --dy: ${m.dy}px; --drot: ${m.drot}deg; --dur: ${m.duration}s; --delay: ${m.delay}s;`}
+					>
+						<g transform={`rotate(${m.rotate}) scale(${m.scale ?? 0.64}) translate(-77.5 -65)`}>
+							<use href="#hervie-mark-shape-vertical" />
 						</g>
 					</g>
 				</g>
@@ -73,6 +114,20 @@ const marks: Mark[] = [
 		display: block;
 		width: 100%;
 		height: 100%;
+	}
+
+	.hervie-svg--vertical {
+		display: none;
+	}
+
+	@container (max-width: 780px) {
+		.hervie-svg--desktop {
+			display: none;
+		}
+
+		.hervie-svg--vertical {
+			display: block;
+		}
 	}
 
 	.hervie-mark-float {

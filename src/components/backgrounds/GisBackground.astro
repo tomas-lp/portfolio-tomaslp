@@ -71,6 +71,35 @@ import gisPattern from '../../assets/patterns/gis-pattern.svg';
 		}
 	}
 
+	@keyframes gis-map-pan-vertical {
+		0% {
+			transform: translate3d(2%, -2%, 0) scale(1.02);
+		}
+		25% {
+			transform: translate3d(5%, -5%, 0) scale(1.06);
+		}
+		50% {
+			transform: translate3d(-2%, -1%, 0) scale(1.03);
+		}
+		75% {
+			transform: translate3d(4%, 3%, 0) scale(1.06);
+		}
+		100% {
+			transform: translate3d(2%, -2%, 0) scale(1.02);
+		}
+	}
+
+	@container (max-width: 780px) {
+		.gis-map-vector {
+			width: auto;
+			height: 122%;
+			min-height: 122%;
+			object-position: 50% 50%;
+			transform: translate3d(2%, -2%, 0) scale(1.02);
+			animation-name: gis-map-pan-vertical;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.gis-map-vector {
 			animation: none;

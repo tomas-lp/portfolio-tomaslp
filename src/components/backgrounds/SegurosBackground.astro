@@ -57,11 +57,23 @@ const icons: PatternIcon[] = [
 			duration: item.duration + 0.8,
 		})),
 ];
+
+// Portrait composition for vertical cards (viewBox = 520x820)
+const verticalIcons: PatternIcon[] = [
+	{ kind: 'bike', x: 86, y: 92, scale: 1.02, rotate: -45, dx: 6, dy: -7, drot: 4, duration: 10.5, delay: -1.4 },
+	{ kind: 'car', x: 394, y: 106, scale: 1.18, rotate: -45, dx: -7, dy: 6, drot: -3, duration: 11.8, delay: -4.2 },
+	{ kind: 'house', x: 238, y: 248, scale: 1.32, rotate: -45, dx: -6, dy: -8, drot: -3.5, duration: 12.6, delay: -6.1 },
+	{ kind: 'bike', x: 432, y: 318, scale: 0.78, rotate: -45, dx: 5, dy: -6, drot: 5, duration: 9.2, delay: -0.8 },
+	{ kind: 'car', x: 104, y: 446, scale: 1.38, rotate: -45, dx: 7, dy: 6, drot: 4, duration: 11.4, delay: -2.9 },
+	{ kind: 'house', x: 382, y: 528, scale: 1.82, rotate: -45, dx: -8, dy: 7, drot: -2.5, duration: 14.2, delay: -3.6 },
+	{ kind: 'bike', x: 116, y: 716, scale: 1.12, rotate: -45, dx: 6, dy: -7, drot: 4.5, duration: 10.1, delay: -5.2 },
+	{ kind: 'car', x: 388, y: 742, scale: 0.92, rotate: -45, dx: -6, dy: -6, drot: -4, duration: 9.6, delay: -1.9 },
+];
 ---
 
 <div class="seguros-bg" data-hover-boost="4.2" aria-hidden="true">
 	<svg
-		class="seguros-svg"
+		class="seguros-svg seguros-svg--desktop"
 		viewBox="0 0 1335 365"
 		preserveAspectRatio="xMidYMid slice"
 		fill="none"
@@ -91,6 +103,38 @@ const icons: PatternIcon[] = [
 			))
 		}
 	</svg>
+
+	<svg
+		class="seguros-svg seguros-svg--vertical"
+		viewBox="0 0 520 820"
+		preserveAspectRatio="xMidYMid slice"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<rect width="520" height="820" fill="#ffbefb" />
+
+		{
+			verticalIcons.map((icon) => (
+				<g transform={`translate(${icon.x} ${icon.y})`}>
+					<g
+						class="seguros-icon-float"
+						style={`--dx: ${icon.dx}px; --dy: ${icon.dy}px; --drot: ${icon.drot}deg; --dur: ${icon.duration}s; --delay: ${icon.delay}s;`}
+					>
+						<g transform={`rotate(${icon.rotate}) scale(${icon.scale}) translate(-60 -60)`}>
+							<path
+								d={iconPaths[icon.kind]}
+								stroke="#ffffff"
+								stroke-width={(UNIFORM_STROKE * 1.15) / icon.scale}
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								fill="none"
+							/>
+						</g>
+					</g>
+				</g>
+			))
+		}
+	</svg>
 </div>
 
 <style>
@@ -106,6 +150,20 @@ const icons: PatternIcon[] = [
 		display: block;
 		width: 100%;
 		height: 100%;
+	}
+
+	.seguros-svg--vertical {
+		display: none;
+	}
+
+	@container (max-width: 780px) {
+		.seguros-svg--desktop {
+			display: none;
+		}
+
+		.seguros-svg--vertical {
+			display: block;
+		}
 	}
 
 	.seguros-icon-float {
